@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunayn Adil | SiteForge Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- Premium "Industrial Luxury" Palette --- */
+        :root[data-theme="light"] {
+            --bg-color: #FBFBF9; /* Warm Alabaster */
+            --surface-color: #FFFFFF;
+            --text-main: #1A1C1E;
+            --text-muted: #64748B;
+            --primary: #059669; /* Forest Emerald */
+            --secondary: #ECFDF5;
+            --border-color: #E2E8F0;
+        }
+
+        :root[data-theme="dark"] {
+            --bg-color: #111111; /* Midnight Charcoal */
+            --surface-color: #1A1A1A; /* Elevated Matte Grey */
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --primary: #10B981; /* Brighter Emerald for Dark Mode */
+            --secondary: #064E3B;
+            --border-color: #2D2D2D;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-x: hidden;
+        }
+
+        /* --- Bi-Directional Animation Logic --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary), #34D399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bento-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+        }
+
+        /* Theme Toggle UI */
+        .toggle-container {
+            width: 52px;
+            height: 28px;
+            background-color: var(--border-color);
+            border-radius: 99px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .toggle-circle {
+            width: 22px;
+            height: 22px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+        }
+
+        [data-theme="dark"] .toggle-circle { transform: translateX(24px); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .animate-float { animation: float 8s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-50 bg-opacity-80 backdrop-blur-xl py-4 px-6 md:px-12 flex justify-between items-center border-b border-[var(--border-color)]">
+        <a href="#" class="text-xl font-extrabold tracking-tighter italic uppercase">SITEFORGE<span class="text-[var(--primary)]">.</span></a>
+        <div class="flex items-center gap-6">
+            <div class="toggle-container" id="theme-toggle">
+                <div class="toggle-circle" id="toggle-icon"><i class="fas fa-sun"></i></div>
+            </div>
+            <a href="https://wa.me/923199446431" class="hidden md:block bg-[var(--text-main)] text-[var(--bg-color)] px-6 py-2 rounded-lg font-bold text-xs uppercase tracking-widest hover:opacity-80 transition-all">Start Project</a>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-6">
+        <div class="reveal">
+            <span class="px-4 py-1 rounded-full bg-[var(--secondary)] text-[var(--primary)] text-[10px] font-bold uppercase tracking-[0.2em] mb-8 inline-block">High-End Digital Agency</span>
+            <h1 class="text-5xl md:text-8xl font-extrabold tracking-tighter mb-8 leading-[0.85]">
+                Custom Websites <br><span class="text-gradient">Crafted to Your Vision</span>
+            </h1>
+            <p class="text-[var(--text-muted)] text-lg md:text-xl max-w-2xl mx-auto mb-10 font-medium leading-relaxed">
+                Designing and building websites of all types — from sleek portfolios to dynamic e-commerce stores — tailored to your brand, style, and goals. Every project is crafted to be modern, responsive, and visually engaging, giving your idea a professional online presence.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#portfolio" class="bg-[var(--primary)] text-white px-10 py-4 rounded-xl font-bold text-xs uppercase tracking-widest shadow-xl shadow-emerald-500/20 transform hover:-translate-y-1 transition-all">View Gallery</a>
+                <a href="#contact" class="border border-[var(--border-color)] px-10 py-4 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-[var(--secondary)] transition-all">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <h2 class="text-4xl font-extrabold mb-8 tracking-tight">About Me</h2>
+                <p class="text-[var(--text-muted)] text-lg leading-relaxed font-medium">
+                    A passionate web creator who brings ideas to life online. Specialized in designing and building websites of all types, tailored to the unique vision and goals of each client. I focus on modern, responsive, and visually engaging designs that make every project stand out.
+                </p>
+            </div>
+            <div class="reveal flex justify-center">
+                <div class="w-72 h-72 rounded-[40px] bg-gradient-to-br from-[var(--primary)] to-emerald-900 animate-float shadow-2xl flex items-center justify-center text-white text-6xl">
+                    <i class="fas fa-fingerprint"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-32 px-6 bg-[var(--secondary)] bg-opacity-30">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-extrabold mb-16 text-center reveal tracking-widest italic uppercase">Selected Works</h2>
+            <div class="grid md:grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="bento-card reveal group cursor-pointer hover:border-[var(--primary)]">
+                    <div class="h-64 bg-slate-200 rounded-2xl mb-8 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-[var(--primary)] to-emerald-400 opacity-10 group-hover:opacity-30 transition-opacity"></div>
+                        <div class="absolute inset-0 flex items-center justify-center font-bold text-slate-400 uppercase text-[10px] tracking-[0.4em]">Preview 01</div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 tracking-tight">Luxury E-Commerce</h3>
+                    <p class="text-[var(--text-muted)] font-medium text-sm">A high-conversion store with seamless flow and organic transitions.</p>
+                </div>
+                <div class="bento-card reveal group cursor-pointer hover:border-[var(--primary)]">
+                    <div class="h-64 bg-slate-200 rounded-2xl mb-8 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-emerald-600 to-[var(--primary)] opacity-10 group-hover:opacity-30 transition-opacity"></div>
+                        <div class="absolute inset-0 flex items-center justify-center font-bold text-slate-400 uppercase text-[10px] tracking-[0.4em]">Preview 02</div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 tracking-tight">Dynamic Web App</h3>
+                    <p class="text-[var(--text-muted)] font-medium text-sm">A modern, responsive web application built for versatility and performance.</p>
+                </div>
+                <div class="bento-card reveal group cursor-pointer hover:border-[var(--primary)]">
+                    <div class="h-64 bg-slate-200 rounded-2xl mb-8 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-emerald-400 to-emerald-800 opacity-10 group-hover:opacity-30 transition-opacity"></div>
+                        <div class="absolute inset-0 flex items-center justify-center font-bold text-slate-400 uppercase text-[10px] tracking-[0.4em]">Preview 03</div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 tracking-tight">Personal Portfolio</h3>
+                    <p class="text-[var(--text-muted)] font-medium text-sm">A clean and elegant portfolio design to showcase creativity and skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-6 text-center border-t border-[var(--border-color)]">
+        <div class="reveal">
+            <h2 class="text-5xl md:text-8xl font-extrabold mb-12 tracking-tighter leading-none">Let’s build your <br><span class="text-gradient">next masterpiece.</span></h2>
+            <div class="flex flex-wrap justify-center gap-12 mt-12">
+                <a href="mailto:hunainkhan0491@gmail.com" class="group text-lg font-bold tracking-tight"><i class="far fa-envelope text-[var(--primary)] mr-2 group-hover:scale-125 transition-transform inline-block"></i> Email</a>
+                <a href="https://wa.me/923199446431" class="group text-lg font-bold tracking-tight"><i class="fab fa-whatsapp text-emerald-500 mr-2 group-hover:scale-125 transition-transform inline-block"></i> WhatsApp</a>
+                <a href="https://instagram.com/hunayn.exe" class="group text-lg font-bold tracking-tight"><i class="fab fa-instagram text-pink-500 mr-2 group-hover:scale-125 transition-transform inline-block"></i> Instagram</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-[var(--text-muted)] text-[9px] uppercase tracking-[0.5em] font-extrabold">
+        © 2026 Hunayn Adil • Bespoke Web Agency
+    </footer>
+
+    <script>
+        const html = document.documentElement;
+        const toggle = document.getElementById('theme-toggle');
+        const icon = document.getElementById('toggle-icon');
+
+        // --- THEME LOGIC: Auto-detect System Preference ---
+        function setTheme(theme) {
+            html.setAttribute('data-theme', theme);
+            icon.innerHTML = theme === 'dark' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            localStorage.setItem('user-theme', theme);
+        }
+
+        const savedTheme = localStorage.getItem('user-theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+        if (savedTheme) {
+            setTheme(savedTheme);
+        } else {
+            setTheme(systemDark ? 'dark' : 'light');
+        }
+
+        toggle.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            setTheme(current === 'light' ? 'dark' : 'light');
+        });
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            if (!localStorage.getItem('user-theme')) {
+                setTheme(e.matches ? 'dark' : 'light');
+            }
+        });
+
+        // --- BI-DIRECTIONAL SCROLL REVEAL ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.remove('active');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
